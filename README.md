@@ -86,6 +86,13 @@ while ($payload = $worker->waitPayload()) {
 composer test
 ```
 
+Psalm is installed separately from the root dependencies:
+
+```bash
+composer bin psalm install
+composer psalm
+```
+
 <a href="https://spiral.dev/">
 <img src="https://user-images.githubusercontent.com/773481/220979012-e67b74b5-3db1-41b7-bdb0-8a042587dedc.jpg" alt="try Spiral Framework" />
 </a>

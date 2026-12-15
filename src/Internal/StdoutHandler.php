@@ -36,8 +36,6 @@ final class StdoutHandler
      */
     public static function register(int $chunkSize = self::OB_CHUNK_SIZE): void
     {
-        \assert($chunkSize >= 0, 'Invalid chunk size argument value');
-
         self::restreamOutputBuffer($chunkSize);
         self::restreamHeaders();
 
@@ -66,10 +64,9 @@ final class StdoutHandler
      */
     private static function restreamOutputBuffer(int $chunkSize): void
     {
-        \ob_start(static function (string $chunk, int $phase): void {
-            $isWrite = ($phase & \PHP_OUTPUT_HANDLER_WRITE) === \PHP_OUTPUT_HANDLER_WRITE;
-
-            if ($isWrite && $chunk !== '') {
+        // Every phase is forwarded, the final flush included: PHP_OUTPUT_HANDLER_WRITE is 0 and is no bit flag.
+        \ob_start(static function (string $chunk): void {
+            if ($chunk !== '') {
                 \file_put_contents(self::PIPE_OUT, $chunk);
             }
         }, $chunkSize);
