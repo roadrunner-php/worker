@@ -11,6 +11,9 @@ class Logger implements LoggerInterface
 {
     use LoggerTrait;
 
+    /**
+     * @psalm-capabilities read-props|write-this-props|write-props|read-globals|write-globals|io|time
+     */
     #[\Override]
     public function log(mixed $level, string|\Stringable $message, array $context = []): void
     {
@@ -20,16 +23,27 @@ class Logger implements LoggerInterface
         $this->write($this->format((string) $level, $message, $context));
     }
 
+    /**
+     * Overrides may do anything a PSR-3 logger may, short of writing through references.
+     *
+     * @psalm-capabilities read-props|write-this-props|write-props|read-globals|write-globals|io|time
+     */
     protected function write(string $message): void
     {
         \file_put_contents('php://stderr', $message);
     }
 
+    /**
+     * @psalm-capabilities read-props|write-this-props|write-props|read-globals|write-globals|io|time
+     */
     protected function format(string $level, string $message, array $context = []): string
     {
         return \sprintf('[php %s] %s %s', $level, $message, $this->formatContext($context));
     }
 
+    /**
+     * @psalm-capabilities read-props|write-this-props|write-props|read-globals|write-globals|io|time
+     */
     protected function formatContext(array $context): string
     {
         try {

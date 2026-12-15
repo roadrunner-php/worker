@@ -59,6 +59,7 @@
         "roadrunner/roadrunner": "^3.0"
     },
     "require-dev": {
+        "bamarni/composer-bin-plugin": "^1.8",
         "buggregator/trap": "^1.13",
         "jetbrains/phpstorm-attributes": "^1.0",
         "llm/skills": "^1.14",
@@ -66,8 +67,7 @@
         "roxblnfk/unpoly": "^1.8",
         "spiral/code-style": "^2.3.1",
         "testo/bridge-mockery": "^0.1.2",
-        "testo/testo": "^0.10.55",
-        "vimeo/psalm": "^6 || ^7"
+        "testo/testo": "^0.10.55"
     },
     "replace": {
         "spiral/roadrunner-worker": "self.version"
@@ -89,11 +89,14 @@
         "cs:diff": "php-cs-fixer fix --dry-run -v --diff",
         "cs:fix": "php-cs-fixer fix -v",
         "test": "testo",
-        "psalm": "psalm",
+        "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
+        "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
+        "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4",
         "test:unit": "vendor/bin/testo --suite=Unit"
     },
     "config": {
         "allow-plugins": {
+            "bamarni/composer-bin-plugin": true,
             "llm/skills": true
         },
         "audit": {
@@ -102,6 +105,13 @@
             }
         },
         "sort-packages": true
+    },
+    "extra": {
+        "bamarni-bin": {
+            "bin-links": true,
+            "forward-command": false,
+            "target-directory": "vendor-bin"
+        }
     },
     "minimum-stability": "dev",
     "prefer-stable": true
