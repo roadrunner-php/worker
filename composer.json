@@ -9,6 +9,7 @@
         "application-server",
         "long-running"
     ],
+    "homepage": "https://roadrunner.dev/",
     "license": "MIT",
     "authors": [
         {
@@ -36,12 +37,11 @@
             "homepage": "https://github.com/roadrunner-server/roadrunner/graphs/contributors"
         }
     ],
-    "homepage": "https://roadrunner.dev/",
     "support": {
-        "docs": "https://docs.roadrunner.dev/docs/php-worker/worker",
         "issues": "https://github.com/roadrunner-server/roadrunner/issues",
         "source": "https://github.com/roadrunner-php/worker",
-        "chat": "https://discord.gg/V6EK4he"
+        "docs": "https://docs.roadrunner.dev/docs/php-worker/worker",
+        "chat": "https://discord.gg/spiralphp"
     },
     "funding": [
         {
