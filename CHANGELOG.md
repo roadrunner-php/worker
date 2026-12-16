@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.8.3](https://github.com/roadrunner-php/worker/compare/v3.8.2...v3.8.3) (2026-12-16)
+
+
+### Documentation
+
+* add the Codecov badge ([#62](https://github.com/roadrunner-php/worker/issues/62)) ([7f8fdcc](https://github.com/roadrunner-php/worker/commit/7f8fdcc7b75686ccc717fdc26bece8a89f4356e1))
+
+
+### Code Refactoring
+
+* move Psalm to vendor-bin and upgrade to Psalm 7 ([#57](https://github.com/roadrunner-php/worker/issues/57)) ([16985a5](https://github.com/roadrunner-php/worker/commit/16985a52f51d9b2adb6b5f09a962f6f0b41911b8))
+
 ## [3.8.2](https://github.com/roadrunner-php/worker/compare/v3.8.1...v3.8.2) (2026-10-19)
 
 
